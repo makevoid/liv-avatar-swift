@@ -323,6 +323,12 @@ This creates an audited source-only ZIP at `build/liv-avatar-source.zip`. It exc
 models, bundles, credentials, profiles and Git history even after a local build.
 Do not upload the whole working directory or your locally built app as source.
 
+## AI & Model Disclosure
+
+- Built with AI coding assistance. GPT 6 Astra wrote the core code and Claude built the floating desktop UI. makevoid directed and reviewed both.
+- The app is free and MIT-licensed. It renders locally and offline without camera access. Optional voice uses your own OpenAI API key. See [voice permissions](doc/voice.md).
+- Setup includes Haru as the default sample. No paid third-party Live2D models are bundled. Bear Commander by DG_STUDIO (@KenKenMo6) appears only in demos. Bring your own model.
+
 ## Credits and release terms
 
 Built on [nslogmeng/swift-cubism](https://github.com/nslogmeng/swift-cubism),
