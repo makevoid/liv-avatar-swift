@@ -49,19 +49,35 @@ phoneme-level lip sync are not implemented.
 
 ## Quick start
 
-Requires macOS 14+, a Metal-capable Mac, Swift 6.1+ and Python 3
-([full requirements](#requirements)). Review the
-[SDK download terms](https://www.live2d.com/en/sdk/download/native/) and
-[Haru sample terms](https://www.live2d.com/en/learn/sample/haru/) first.
+**Haru runs locally without an API key.** You'll need a Metal-capable Mac
+running macOS 14+, Swift 6.1+, Python 3 and Git. [Check your tools](#requirements)
+if you're unsure.
+
+Review the [Live2D SDK terms](https://www.live2d.com/en/sdk/download/native/),
+[Haru sample terms](https://www.live2d.com/en/learn/sample/haru/) and
+[third-party notices](THIRD_PARTY_NOTICES.md). If you accept the terms, run
+these commands in Terminal. If you're already in the project folder, skip the
+first two lines.
 
 ```sh
 git clone https://github.com/makevoid/liv-avatar-swift.git
 cd liv-avatar-swift
-python3 scripts/setup.py --download --accept-live2d-licenses   # SDK + Haru, pinned and verified
-./scripts/run.sh                                               # build and open the app
+python3 scripts/setup.py --download --accept-live2d-licenses && ./scripts/run.sh
 ```
 
-Prefer to download the SDK yourself? See [Install and run](#install-and-run).
+**Already have the [official SDK ZIP](https://cubism.live2d.com/sdk-native/bin/CubismSdkForNative-5-r.4.1.zip)?**
+Replace the last line with the following, adjusting the path if needed. Leave
+the ZIP compressed.
+
+```sh
+python3 scripts/setup.py --sdk-zip ~/Downloads/CubismSdkForNative-5-r.4.1.zip && ./scripts/run.sh
+```
+
+The first build downloads WebRTC and Yams, then opens a window with Haru.
+**Next time**, double-click `build/LivAvatar.app` in Finder. After changing
+the code, run `./scripts/run.sh` to rebuild and open it.
+
+If setup fails, see [installation and troubleshooting](doc/installation.md).
 
 ## Character gallery
 
@@ -129,49 +145,21 @@ ARM64 and x86_64; Intel execution has not been verified here.
 
 ## Install and run
 
-Start in the extracted source folder or clone this clean application repository:
-
-```sh
-git clone https://github.com/makevoid/liv-avatar-swift.git
-cd liv-avatar-swift
-```
-
-### 1. Obtain the SDK and default model
-
-Review the [SDK download terms](https://www.live2d.com/en/sdk/download/native/),
-[Haru sample terms](https://www.live2d.com/en/learn/sample/haru/), and
-[third-party notices](THIRD_PARTY_NOTICES.md).
-
-**Manual download:** download `CubismSdkForNative-5-r.4.1.zip` from Live2D's
-[official versioned archive](https://cubism.live2d.com/sdk-native/bin/CubismSdkForNative-5-r.4.1.zip),
-then import it:
-
-```sh
-python3 scripts/setup.py --sdk-zip ~/Downloads/CubismSdkForNative-5-r.4.1.zip
-```
-
-**Setup download:** after reviewing and accepting the separate Live2D terms:
-
-```sh
-python3 scripts/setup.py --download --accept-live2d-licenses
-```
+Follow the [quick start](#quick-start) once per checkout to install Cubism
+SDK for Native 5-r.4.1 and Haru, then build and launch the app.
 
 Both routes verify the archive's pinned SHA-256, apply the small macOS Metal patch,
 prepare the macOS Core slice, and install Haru. They do not download executable
 installers or add model/SDK files to Git. Haru's prerecorded voice is excluded.
 See [installation details](doc/installation.md) for paths and troubleshooting.
 
-### 2. Build and open
+The build signs `build/LivAvatar.app` locally with an ad-hoc signature.
+The app is not notarized.
+
+### Build and test commands
 
 ```sh
-./scripts/run.sh
-```
-
-The first build downloads WebRTC and Yams through SwiftPM. The result is
-`build/LivAvatar.app`, locally ad-hoc signed. Double-click it in Finder on
-subsequent launches. It is not notarized.
-
-```sh
+./scripts/run.sh                            # build and open
 ./scripts/build.sh                          # build without opening
 CONFIGURATION=release ./scripts/build.sh    # optimized local build
 ./scripts/test.sh                           # offline tests + real GPU check
